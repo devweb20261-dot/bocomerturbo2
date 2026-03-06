@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BO COMER</title>
+<link rel="stylesheet" href="alfa.css">
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url(faça\ uma\ imagem\ 1280x720\,\ fazendo\ um\ restaurante\ com\ essa\ imagem.jpeg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+/* MENU MODERNO */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:30px;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffb300;
+}
+
+/* BACKGROUND */
+
+.hero{
+height:100vh;
+background-image:
+linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+url("restaurante.jpg");
+
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+/* TEXTO */
+
+.hero h1{
+font-size:70px;
+letter-spacing:3px;
+color:#ffb300;
+}
+
+.hero p{
+font-size:22px;
+margin-top:10px;
+}
+
+/* BOTÃO */
+
+.botao{
+display:inline-block;
+margin-top:30px;
+padding:15px 40px;
+background:#ffb300;
+color:white;
+text-decoration:none;
+font-size:18px;
+border-radius:8px;
+transition:0.3s;
+}
+
+.botao:hover{
+background:#ff8800;
+transform:scale(1.05);
+}
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+color:white;
+font-size:22px;
+font-weight:bold;
+}
+
+.logo img{
+width:80px;
+height:80px;
+object-fit:contain;
+}
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+.estrelas span{
+font-size:30px;
+cursor:pointer;
+color:#ccc;
+transition:0.2s;
+}
+
+.estrelas span:hover{
+transform:scale(1.2);
+}
+
+.estrelas span.ativo{
+color:#fbc02d;
+}
+</style>
+</head>
+
+<body>
+<nav>
+<div class="logo">
+<img src="removebg.png" alt="Logo Bo Comer">
+<span>BO COMER</span>
+</div>
+
+<a href="bocomerinicio.html">Início</a>
+<a href="cardapio88.html">Combos</a>
+
+
+
+
+</div>
+
+</nav>
+
+
+
+
+<section class="hero">
+
+<div>
+
+<h1>BO COMER</h1>
+<h2>O sabor arretado da culinária nordestina</h2>
+
+<a class="botao" href="pratostipicos11.html">Ver Pratos</a>
+
+</div>
+
+</section>
+<footer>
+© 2026 - Bo Comer Restaurante Nordestino <br>
+<p style="color: #fbc02d;"><strong>Qual sua nota pro BO COMER?</strong></p>
+
+<div class="estrelas">
+<span data-valor="1">★</span>
+<span data-valor="2">★</span>
+<span data-valor="3">★</span>
+<span data-valor="4">★</span>
+<span data-valor="5">★</span>
+</div>
+
+<p class="nota">Avaliação: 0</p>
+
+</footer>
+<script>
+
+const estrelas = document.querySelectorAll(".estrelas span");
+const nota = document.querySelector(".nota");
+
+let avaliacao = 0;
+
+estrelas.forEach((estrela, index) => {
+
+estrela.addEventListener("mouseover", () => {
+pintarEstrelas(index + 1);
+});
+
+estrela.addEventListener("mouseout", () => {
+pintarEstrelas(avaliacao);
+});
+
+estrela.addEventListener("click", () => {
+avaliacao = index + 1;
+nota.textContent = "Avaliação: " + avaliacao;
+});
+
+});
+
+function pintarEstrelas(valor){
+
+estrelas.forEach((estrela, i)=>{
+estrela.classList.toggle("ativo", i < valor);
+});
+
+}
+
+</script>
+</body>
+</html>
